@@ -1,0 +1,213 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-02-04",
+  "chapter": "CH-02",
+  "region": "REG-FOREST",
+  "index": 12,
+  "title": "The Listening Glade",
+  "tier": "Relax",
+  "type": "relax",
+  "teaching": "No-hazard Past/Future exploration",
+  "bounds": {
+    "width": 18,
+    "height": 9,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 2.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [],
+    "description": "Cross the Past stepping stones to the middle ledge, then climb the Future steps to the upper glade and reach the Chronolamp. No hazards exist."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "wait_state",
+      "field": "FIELD-01",
+      "state": "PAST",
+      "note": "Wait for the amber PAST badge (the stones appear)."
+    },
+    {
+      "step": 2,
+      "action": "move_to",
+      "target": "ST-MIDDLE",
+      "note": "Walk/hop across the low amber stones x=5..9 to the middle ledge x=9..10. If the state changes early, you land safely on ground and can try again next PAST."
+    },
+    {
+      "step": 3,
+      "action": "wait_state",
+      "field": "FIELD-01",
+      "state": "FUTURE",
+      "note": "Rest on the middle ledge and wait for the aqua FUTURE badge (the steps appear)."
+    },
+    {
+      "step": 4,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Climb the two aqua steps to the upper glade and walk to the Chronolamp at (15, 2.0)."
+    }
+  ],
+  "hints": {
+    "tier1": "This glade has no danger. Cross the amber stones when they appear, then the aqua steps when they appear.",
+    "tier2": "Go to the middle ledge during Past; wait there for Future, then climb to the top.",
+    "tier3": "Wait for PAST, walk the amber stones to the middle ledge; wait for FUTURE; climb the aqua steps and walk to the Chronolamp."
+  },
+  "story_beat": "STB-012",
+  "music": "MUS-012",
+  "expected_time_s": 140,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Continuous safe ground y=0 across x=0..17 (falling from any stone lands back on ground, never a rift or out-of-bounds).",
+    "Tempo Post POST-01 at x=3, y=0 under Chronal pivot (3, 8), T=4.0 s, initial phase 0.25 (FUTURE), unpinned.",
+    "Middle ledge x=9..10 at top y=1.0 (shared safe; always solid).",
+    "PAST stepping stones ST-STONES at x=5..8, top y=0.8 (low hop), leading to the middle ledge.",
+    "FUTURE steps ST-STEPS: two 1-tile steps (x=10..11 top y=1.4, x=11..12 top y=2.0) up to the upper ledge x=12..17 top y=2.0; exit EXIT-01 at (15, 2.0).",
+    "No Rifts, no out-of-bounds drop, no rewind trigger, no fail state anywhere in this room."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        2,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      15,
+      2.0
+    ],
+    "requires": [],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 3,
+      "y": 0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "chronal",
+      "pivot": [
+        3,
+        8
+      ],
+      "post": [
+        3,
+        0
+      ],
+      "period": 4.0,
+      "mode": "SWINGING",
+      "phase": 0.25,
+      "k": 1,
+      "field_uid": "FIELD-01"
+    }
+  ],
+  "fields": [
+    {
+      "uid": "FIELD-01",
+      "controller_uid": "PEND-01",
+      "initial_state": "FUTURE"
+    }
+  ],
+  "state_objects": [
+    {
+      "uid": "ST-STONES",
+      "field_uid": "FIELD-01",
+      "active_state": "PAST",
+      "kind": "stepping_stones",
+      "rects": [
+        [
+          5,
+          0.5,
+          1,
+          0.3
+        ],
+        [
+          6,
+          0.5,
+          1,
+          0.3
+        ],
+        [
+          7,
+          0.5,
+          1,
+          0.3
+        ],
+        [
+          8,
+          0.5,
+          1,
+          0.3
+        ],
+        [
+          9,
+          0.7,
+          2,
+          0.3
+        ]
+      ]
+    },
+    {
+      "uid": "ST-STEPS",
+      "field_uid": "FIELD-01",
+      "active_state": "FUTURE",
+      "kind": "stairs",
+      "rects": [
+        [
+          10,
+          1.3,
+          1.5,
+          0.4
+        ],
+        [
+          11,
+          2.0,
+          1.5,
+          0.4
+        ],
+        [
+          12,
+          2.0,
+          5.5,
+          0.4
+        ]
+      ]
+    },
+    {
+      "uid": "ST-MIDDLE",
+      "field_uid": "FIELD-01",
+      "active_state": "BOTH",
+      "kind": "platform",
+      "rects": [
+        [
+          9,
+          0.65,
+          2.2,
+          0.35
+        ]
+      ]
+    }
+  ],
+  "harmony_links": [],
+  "kickers": [],
+  "drive_drums": [],
+  "mechanisms": [],
+  "creatures": [],
+  "blossoms": [],
+  "optional_blossoms": []
+}

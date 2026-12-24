@@ -1,0 +1,153 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-01-03",
+  "chapter": "CH-01",
+  "region": "REG-CLOCKTOWER",
+  "index": 3,
+  "title": "Higher, Little Clock",
+  "tier": "Easy",
+  "type": "tutorial",
+  "teaching": "Pump, amplitude band 2, Drive Drum, bridge",
+  "bounds": {
+    "width": 18,
+    "height": 9,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 2.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [
+      "MECH-BRIDGE"
+    ],
+    "description": "Pump the pendulum to reach 2 so its right extremes hit the Drive Drum; three contacts extend the 6-tile bridge. Cross the bridge and reach the Chronolamp."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "move",
+      "target": "POST-01",
+      "note": "Stand at the Tempo Post at x=4."
+    },
+    {
+      "step": 2,
+      "action": "nudge",
+      "target": "PEND-01",
+      "dir": "RIGHT",
+      "timing": "while bob moves right (phase 0.00-0.25, first 0.5 s of the cycle)",
+      "note": "Press E / RB during the right-moving half to pump k=1 -> k=2. If you press late and brake/reverse, wait for the next right-moving half and pump again; no penalty."
+    },
+    {
+      "step": 3,
+      "action": "wait",
+      "until": "MECH-BRIDGE.steps_done == 1",
+      "note": "With k=2, the right extremes at 0.5 s, 2.5 s and 4.5 s each reach 2 tiles >= 1.5 threshold: 3 teeth, then the drum releases and the bridge extends (about 4.5 s after the pump)."
+    },
+    {
+      "step": 4,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Walk across the extended bridge x=6..11 and touch the Chronolamp at (16, 0)."
+    }
+  ],
+  "hints": {
+    "tier1": "The drum needs a stronger swing: reach 2. Three drum clicks will build the bridge.",
+    "tier2": "When the bob is moving right, push right once to pump it, then let it hit the drum three times.",
+    "tier3": "At the post, press E / RB while the bob moves right (k=1 to 2). Wait for the three drum pips to fill (about 4.5 s), then cross the bridge to the Chronolamp."
+  },
+  "story_beat": "STB-003",
+  "music": "MUS-002",
+  "expected_time_s": 75,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Left floor y=0 across x=0..5; 6-tile gap x=6..11 (too wide to jump: max jump distance is about 4.4 tiles); right floor y=0 across x=12..17.",
+    "Tempo Post POST-01 at x=4, y=0 under pivot (4, 7).",
+    "Drive Drum DRUM-01 at the right edge x=6.0, y=1.5..2.5, contact threshold reach_required=1.5 tiles (k=2 reaches 2 tiles; k=1 reaches only 1).",
+    "Bridge MECH-BRIDGE is one 6-tile segment at x=6..11, y=0..0.4; it extends fully when the drum releases (teeth 3 -> 0, steps_done 0 -> 1).",
+    "Exit Chronolamp EXIT-01 at (16, 0); entrance Anchor ANC-01 at (2, 0)."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        2,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      16,
+      0
+    ],
+    "requires": [
+      "MECH-BRIDGE"
+    ],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 4,
+      "y": 0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "normal",
+      "pivot": [
+        4,
+        7
+      ],
+      "post": [
+        4,
+        0
+      ],
+      "period": 2.0,
+      "mode": "SWINGING",
+      "phase": 0.0,
+      "k": 1
+    }
+  ],
+  "fields": [],
+  "state_objects": [],
+  "harmony_links": [],
+  "kickers": [],
+  "drive_drums": [
+    {
+      "uid": "DRUM-01",
+      "source_uid": "PEND-01",
+      "side": "RIGHT",
+      "reach_required": 1.5,
+      "teeth": 0,
+      "target_mech_uid": "MECH-BRIDGE"
+    }
+  ],
+  "mechanisms": [
+    {
+      "uid": "MECH-BRIDGE",
+      "type": "BRIDGE",
+      "segments": [
+        [
+          6,
+          0,
+          6,
+          0.4
+        ]
+      ],
+      "max_steps": 1
+    }
+  ],
+  "creatures": [],
+  "blossoms": [],
+  "optional_blossoms": []
+}

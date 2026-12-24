@@ -1,0 +1,238 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-03-03",
+  "chapter": "CH-03",
+  "region": "REG-BRIDGE",
+  "index": 19,
+  "title": "The Long Span",
+  "tier": "Hard",
+  "type": "standard",
+  "teaching": "Kicker wakes P2 + Harmony latch + Drive Drum bridge",
+  "bounds": {
+    "width": 22,
+    "height": 10,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 2.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [
+      "MECH-GATE",
+      "MECH-BRIDGE"
+    ],
+    "description": "Pump P1 to max reach so its Kicker wakes P2; let the P1+P2 harmony latch open the inner gate; pump P2 to max reach so its Drive Drum extends the 6-tile bridge; cross and reach the Chronolamp."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "move",
+      "target": "POST-01",
+      "note": "Stand at P1's post x=2."
+    },
+    {
+      "step": 2,
+      "action": "nudge",
+      "target": "PEND-01",
+      "dir": "RIGHT",
+      "note": "Press E / RB to wake P1 right (k=1, phase 0, T=4 s). During the first right-moving half (0 to 1.0 s), press E / RB two more times at least 0.25 s apart to pump k=1 -> 2 -> 3 before the right extreme at t=1.0 s. (If you press too late, wait for the next right-moving half, phase 0.75-1.0, and pump again; no penalty.)"
+    },
+    {
+      "step": 3,
+      "action": "wait",
+      "until": "PEND-02.mode == SWINGING",
+      "note": "At t=1.0 s P1 at k=3 reaches the right Kicker KICK-01 (2.5 tiles), which sends Nudge RIGHT to P2. P2 wakes from rest at k=1, phase 0, T=2 s."
+    },
+    {
+      "step": 4,
+      "action": "wait",
+      "until": "MECH-GATE.latched",
+      "note": "P1 crosses centre at t=2.0 s and P2 crosses at t=2.0 s (pulse 1); both cross again at t=4.0 s (pulse 2). HARM-01 latches and the inner gate opens at t=4.0 s."
+    },
+    {
+      "step": 5,
+      "action": "move",
+      "target": "POST-02",
+      "note": "Walk through the open inner gate to P2's post x=11 (P1's periodic Kicker pulses at t=5, 9, ... may also pump P2)."
+    },
+    {
+      "step": 6,
+      "action": "nudge",
+      "target": "PEND-02",
+      "dir": "RIGHT",
+      "timing": "during right-moving halves",
+      "note": "Pump P2 to k=3 by pressing E / RB while the bob moves right (use the reach ring; Kicker pulses from P1 help). If a catch happens at a left turn, that only resets phase and keeps k; continue pumping on the next right-moving half."
+    },
+    {
+      "step": 7,
+      "action": "wait",
+      "until": "MECH-BRIDGE.steps_done == 1",
+      "note": "With P2 at k=3, three right-extreme contacts (each 2 s apart) fill DRUM-01 and release the bridge at the third contact."
+    },
+    {
+      "step": 8,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Cross the extended bridge x=13..18 and touch the Chronolamp at (20, 0)."
+    }
+  ],
+  "hints": {
+    "tier1": "One swing wakes the other. Reach 3 on P1 to send the first push down the rail.",
+    "tier2": "Pump P1 to max before its first right extreme so the Kicker wakes P2. Then open the gate with two harmony pulses and pump P2 to max for the drum.",
+    "tier3": "At P1's post: wake right, then press E / RB twice quickly while it moves right (k=3). Wait for the gate to open (about 4 s). Go to P2's post, pump P2 to k=3, wait for 3 drum contacts, cross the bridge to the Chronolamp."
+  },
+  "story_beat": "STB-019",
+  "music": "MUS-005",
+  "expected_time_s": 240,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Left floor x=0..7.5, y=0; inner gate MECH-GATE blocks x=8..9, y=0..2.5.",
+    "Right inner floor x=9.5..12.5, y=0; 6-tile gap x=13..18; right floor x=19..21, y=0; exit EXIT-01 at (20, 0).",
+    "P1 post POST-01 at x=2, y=0 under pivot (2, 8), T=4.0 s, STOPPED, k=1.",
+    "P2 post POST-02 at x=11, y=0 under pivot (11, 8), T=2.0 s, STOPPED, k=1 (behind the inner gate until it opens).",
+    "Kicker KICK-01 on P1's RIGHT side, reach_required=2.5 (only k=3 reaches), effect NUDGE RIGHT to PEND-02.",
+    "Harmony link HARM-01 on [PEND-01, PEND-02], required_pulses=2, LATCH, target MECH-GATE.",
+    "Drive drum DRUM-01 on P2's RIGHT side, reach_required=2.5 (only k=3 reaches), teeth->3 release MECH-BRIDGE (one 6-tile segment x=13..18, y=0..0.4).",
+    "Anchor ANC-01 at (2, 0)."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        2,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      20,
+      0
+    ],
+    "requires": [
+      "MECH-GATE",
+      "MECH-BRIDGE"
+    ],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "uid": "POST-02",
+      "x": 11,
+      "y": 0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "normal",
+      "pivot": [
+        2,
+        8
+      ],
+      "post": [
+        2,
+        0
+      ],
+      "period": 4.0,
+      "mode": "STOPPED",
+      "phase": 0.0,
+      "k": 1
+    },
+    {
+      "uid": "PEND-02",
+      "kind": "normal",
+      "pivot": [
+        11,
+        8
+      ],
+      "post": [
+        11,
+        0
+      ],
+      "period": 2.0,
+      "mode": "STOPPED",
+      "phase": 0.0,
+      "k": 1
+    }
+  ],
+  "fields": [],
+  "state_objects": [],
+  "harmony_links": [
+    {
+      "uid": "HARM-01",
+      "pend_uids": [
+        "PEND-01",
+        "PEND-02"
+      ],
+      "required_pulses": 2,
+      "mode": "LATCH",
+      "target_mech_uid": "MECH-GATE",
+      "max_steps": 1
+    }
+  ],
+  "kickers": [
+    {
+      "uid": "KICK-01",
+      "source_uid": "PEND-01",
+      "side": "RIGHT",
+      "reach_required": 2.5,
+      "effect": "NUDGE",
+      "target_uid": "PEND-02",
+      "pulse_dir": "RIGHT"
+    }
+  ],
+  "drive_drums": [
+    {
+      "uid": "DRUM-01",
+      "source_uid": "PEND-02",
+      "side": "RIGHT",
+      "reach_required": 2.5,
+      "teeth": 0,
+      "target_mech_uid": "MECH-BRIDGE"
+    }
+  ],
+  "mechanisms": [
+    {
+      "uid": "MECH-GATE",
+      "type": "GATE",
+      "rect": [
+        8,
+        0,
+        1,
+        2.5
+      ],
+      "max_steps": 1,
+      "latched": false
+    },
+    {
+      "uid": "MECH-BRIDGE",
+      "type": "BRIDGE",
+      "segments": [
+        [
+          13,
+          0,
+          6,
+          0.4
+        ]
+      ],
+      "max_steps": 1
+    }
+  ],
+  "creatures": [],
+  "blossoms": [],
+  "optional_blossoms": []
+}

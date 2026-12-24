@@ -1,0 +1,235 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-02-05",
+  "chapter": "CH-02",
+  "region": "REG-VILLAGE",
+  "index": 13,
+  "title": "The Kettle That Waited",
+  "tier": "Medium",
+  "type": "standard",
+  "teaching": "Time windows + first Rescue Moment (CRT-01 Frost Finch, Past)",
+  "bounds": {
+    "width": 18,
+    "height": 10,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 2.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [
+      "CRT-01"
+    ],
+    "description": "Cross the Past stepping stones, wait on the middle platform for Future, climb the Future steps, then wait for Past and free the Frost Finch (hold 0.5 s within 1.25 tiles). Reach the Chronolamp."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "wait_state",
+      "field": "FIELD-01",
+      "state": "PAST",
+      "note": "Wait for the amber PAST badge (t=1.05 s after start; PAST lasts about 2.0 s to 3.0 s)."
+    },
+    {
+      "step": 2,
+      "action": "move_to",
+      "target": "PLATFORM-MID",
+      "note": "Run across the four amber stones x=5..8 to the middle platform x=9..10 and stop there (about 1.3 s of running)."
+    },
+    {
+      "step": 3,
+      "action": "wait_state",
+      "field": "FIELD-01",
+      "state": "FUTURE",
+      "note": "Stay on the safe middle platform until the aqua FUTURE badge appears (about 1.0 s later)."
+    },
+    {
+      "step": 4,
+      "action": "move_to",
+      "target": "LEDGE-TOP",
+      "note": "Climb the two aqua steps to the upper ledge x=11..17 while FUTURE is active."
+    },
+    {
+      "step": 5,
+      "action": "wait_state",
+      "field": "FIELD-01",
+      "state": "PAST",
+      "note": "Wait on the upper ledge (no hazard) for the amber PAST badge to return."
+    },
+    {
+      "step": 6,
+      "action": "rescue",
+      "target": "CRT-01",
+      "hold_s": 0.5,
+      "note": "Walk within 1.25 tiles of the Frost Finch at (12, 2.0) and stay until the rescue ring fills (0.5 s). The finch flutters free."
+    },
+    {
+      "step": 7,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Walk right to the Chronolamp at (16, 2.0) and touch it; EXIT becomes READY once CRT-01 is rescued."
+    }
+  ],
+  "hints": {
+    "tier1": "The stones exist in the Past, the stairs in the Future, and the finch needs the Past.",
+    "tier2": "Cross the amber stones during Past, wait on the middle platform for Future, climb the aqua stairs, then wait for Past to free the finch.",
+    "tier3": "Wait for PAST; cross stones x=5..8 to platform x=9..10; wait for FUTURE; climb steps to the upper ledge; wait for PAST; hold still by the finch for 0.5 s; walk to the Chronolamp."
+  },
+  "story_beat": "STB-013",
+  "music": "MUS-004",
+  "expected_time_s": 150,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Start floor x=0..4, y=0; 4-tile gap x=5..8 over a misty brook (Rift RIFT-01 below at y=-3..-2; falling triggers Rewind to ANC-01).",
+    "PAST stepping stones ST-STONES at x=5..8, top y=0 (four 1-tile stones bridging the gap).",
+    "Shared middle platform x=9..10, y=0 (always solid, safe in both worlds).",
+    "FUTURE steps ST-STEPS: step 1 x=9..10 top y=1.0, step 2 x=10..11 top y=2.0, leading to upper ledge x=11..17 top y=2.0 (always solid).",
+    "Trapped creature CRT-01 Frost Finch at (12, 2.0) on the upper ledge; rescue_state=PAST; required_for_goal=true; rescue hold 0.5 s.",
+    "Tempo Post POST-01 at x=3, y=0 under Chronal pivot (3, 9), T=4.0 s, phase 0.25 (FUTURE), unpinned (no time lock needed; pinning is allowed but optional).",
+    "Exit Chronolamp EXIT-01 at (16, 2.0) on the upper ledge; Anchor ANC-01 at (2, 0)."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        2,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      16,
+      2.0
+    ],
+    "requires": [
+      "CRT-01"
+    ],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [
+    {
+      "uid": "RIFT-01",
+      "rect": [
+        5,
+        -3.0,
+        4,
+        1.0
+      ],
+      "note": "Misty brook below the stepping stones; falling into it rewinds to ANC-01."
+    }
+  ],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 3,
+      "y": 0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "chronal",
+      "pivot": [
+        3,
+        9
+      ],
+      "post": [
+        3,
+        0
+      ],
+      "period": 4.0,
+      "mode": "SWINGING",
+      "phase": 0.25,
+      "k": 1,
+      "field_uid": "FIELD-01"
+    }
+  ],
+  "fields": [
+    {
+      "uid": "FIELD-01",
+      "controller_uid": "PEND-01",
+      "initial_state": "FUTURE"
+    }
+  ],
+  "state_objects": [
+    {
+      "uid": "ST-STONES",
+      "field_uid": "FIELD-01",
+      "active_state": "PAST",
+      "kind": "stepping_stones",
+      "rects": [
+        [
+          5,
+          -0.2,
+          1,
+          0.4
+        ],
+        [
+          6,
+          -0.2,
+          1,
+          0.4
+        ],
+        [
+          7,
+          -0.2,
+          1,
+          0.4
+        ],
+        [
+          8,
+          -0.2,
+          1,
+          0.4
+        ]
+      ]
+    },
+    {
+      "uid": "ST-STEPS",
+      "field_uid": "FIELD-01",
+      "active_state": "FUTURE",
+      "kind": "stairs",
+      "rects": [
+        [
+          9,
+          0.6,
+          2,
+          0.4
+        ],
+        [
+          10,
+          1.6,
+          2,
+          0.4
+        ]
+      ]
+    }
+  ],
+  "harmony_links": [],
+  "kickers": [],
+  "drive_drums": [],
+  "mechanisms": [],
+  "creatures": [
+    {
+      "uid": "CRT-01",
+      "name": "Frost Finch",
+      "pos": [
+        12,
+        2.0
+      ],
+      "field_uid": "FIELD-01",
+      "rescue_state": "PAST",
+      "required_for_goal": true
+    }
+  ],
+  "blossoms": [],
+  "optional_blossoms": []
+}

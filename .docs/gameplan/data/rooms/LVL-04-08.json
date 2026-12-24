@@ -1,0 +1,385 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-04-08",
+  "chapter": "CH-04",
+  "region": "REG-FIRSTCLOCK",
+  "index": 32,
+  "title": "The First Swing",
+  "tier": "Expert",
+  "type": "story_spectacle",
+  "teaching": "Four-pendulum Four-Beat Dawn finale, two-stage gate/pins, ending",
+  "bounds": {
+    "width": 22,
+    "height": 11,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 1.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [
+      "MECH-GATE",
+      "MECH-CLOCK"
+    ],
+    "description": "Stage 1: align P1 and P2 for 2 pulses to open the inner stair gate. Stage 2: align all four pendulums so the First Clock completes 4 pulses (four dawn quarters), then touch the Chronolamp to begin the ending."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "align",
+      "targets": [
+        "PEND-01",
+        "PEND-02"
+      ],
+      "note": "Stage 1: go to P2's post x=6. In P2's right-turn window, when the ghost Catch Preview shows SYNC against P1's lane (T=2 vs T=4, common centre crossing every 2 s), press Q / LB (inward catch). P2 is set to phase 0.25."
+    },
+    {
+      "step": 2,
+      "action": "wait",
+      "until": "MECH-GATE.latched",
+      "note": "P1 and P2 now cross centre together every 2 s. Wait for 2 matched crossings (2 pulses, about 4 s). HARM-GATE latches, the inner gate opens, and the first two clock-face pips light."
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "target": "POST-03",
+      "note": "Walk right through the open gate to CP1's post x=13."
+    },
+    {
+      "step": 4,
+      "action": "time_lock",
+      "target": "CP-01",
+      "state": "PAST",
+      "note": "Wait for the amber PAST badge outside the seam and press F / X to pin PAST. ST-PAST becomes solid; ST-FUTURE vanishes."
+    },
+    {
+      "step": 5,
+      "action": "move",
+      "target": "POST-04",
+      "note": "Climb ST-PAST (step x=14, ledge x=15..17) to P3's post x=16, y=2.0."
+    },
+    {
+      "step": 6,
+      "action": "nudge",
+      "target": "PEND-03",
+      "dir": "RIGHT",
+      "note": "Press E / RB to wake P3 (T=2 s, k=1) to the right."
+    },
+    {
+      "step": 7,
+      "action": "align",
+      "targets": [
+        "PEND-03",
+        "PEND-01",
+        "PEND-02"
+      ],
+      "note": "In P3's turn window, wait for the ghost Catch Preview to show SYNC against the currently beating P1/P2 lanes (P4 is still stopped and shows an empty lane), then press the inward nudge. P3 joins the 1.0 s beat grid."
+    },
+    {
+      "step": 8,
+      "action": "move",
+      "target": "POST-03",
+      "note": "Return down ST-PAST to CP1's post x=13, then press F / X to unpin CP-01. It resumes swinging from the same phase."
+    },
+    {
+      "step": 9,
+      "action": "time_lock",
+      "target": "CP-01",
+      "state": "FUTURE",
+      "note": "Wait for the aqua FUTURE badge outside the seam and press F / X to pin FUTURE. ST-FUTURE becomes solid."
+    },
+    {
+      "step": 10,
+      "action": "move",
+      "target": "POST-05",
+      "note": "Walk right on the main floor to x=18 and climb ST-FUTURE (step x=18, ledge x=19..21) to P4's post x=20, y=2.0."
+    },
+    {
+      "step": 11,
+      "action": "nudge",
+      "target": "PEND-04",
+      "dir": "RIGHT",
+      "note": "Press E / RB to wake P4 (T=4 s, k=1) to the right."
+    },
+    {
+      "step": 12,
+      "action": "align",
+      "targets": [
+        "PEND-04",
+        "PEND-01",
+        "PEND-02",
+        "PEND-03"
+      ],
+      "note": "In P4's turn window, wait for the ghost Catch Preview to show SYNC against the currently beating P1/P2/P3 lanes. Press the inward nudge (Q at P4's right turn, E at its left turn) to set P4 into the common grid. Now all four are beating and P2/P4 cross centre every 2 s while P1/P3 also cross at those ticks; HARM-DAWN matches every 2 s."
+    },
+    {
+      "step": 13,
+      "action": "wait",
+      "until": "MECH-CLOCK.steps_done == 4",
+      "note": "Wait for 4 matched pulses (about 8 s). Each pulse advances the First Clock hand one quarter (MUS-013 layer 1 -> 4, ANM-OBJ-009). At 4/4 the sky dawns, the exit becomes READY and the ending sequence begins when touched."
+    },
+    {
+      "step": 14,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Jump down from the Future ledge to the main floor, walk to the Chronolamp at (21, 0) and touch it. Complete -> ending sequence -> STB-032 -> REST-07."
+    }
+  ],
+  "hints": {
+    "tier1": "The First Clock wakes in two stages: first P1 and P2 open the inner stair; then all four turn the clock hand through four dawn quarters.",
+    "tier2": "Catch P2 at a turn when its preview matches P1; two pulses open the gate. Then pin Past to wake and align P3, pin Future to wake and align P4, and wait for four pulses.",
+    "tier3": "At x=6 wait for P2 right-turn SYNC and press Q / LB; wait 2 pulses. At x=13 wait for PAST and press F / X; climb to x=16, wake P3 with E / RB, catch it at a SYNC turn. Return to x=13, press F / X to unpin, wait for FUTURE and press F / X; climb to x=20, wake P4 with E / RB, catch it at a SYNC turn. Wait for 4 pulses, jump down, touch the Chronolamp at (21, 0)."
+  },
+  "story_beat": "STB-032",
+  "music": "MUS-008",
+  "expected_time_s": 480,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Main floor x=0..21, y=0 (continuous).",
+    "P1 post POST-01 x=3, y=0 under pivot (3, 9), T=2.0 s, SWINGING k=1, phase 0.0.",
+    "P2 post POST-02 x=6, y=0 under pivot (6, 9), T=2.0 s, SWINGING k=1, phase 0.25 (out of step with P1).",
+    "Inner stair gate MECH-GATE at x=10..11, y=0..2.5 (closed until HARM-GATE latches). Left floor x=0..9.5; right floor x=11.5..21.",
+    "Chronal CP1 post POST-03 x=13, y=0 under pivot (13, 9), T=4.0 s, SWINGING k=1, initial phase 0.10, field FIELD-01, initial state FUTURE.",
+    "PAST structure ST-PAST: step x=14 top y=0.8, ledge x=15..17 top y=2.0 (two 1-tile rises), leading to P3 post POST-04 x=16, y=2.0 under pivot (16, 9), T=2.0 s, STOPPED, k=1.",
+    "FUTURE structure ST-FUTURE: step x=18 top y=0.8, ledge x=19..21 top y=2.0 (two 1-tile rises), leading to P4 post POST-05 x=20, y=2.0 under pivot (20, 10), T=4.0 s, STOPPED, k=1.",
+    "Exit Chronolamp EXIT-01 at (21, 0) on the main floor; Anchor ANC-01 at (1, 0)."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        1,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      21,
+      0
+    ],
+    "requires": [
+      "MECH-GATE",
+      "MECH-CLOCK"
+    ],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 3,
+      "y": 0
+    },
+    {
+      "uid": "POST-02",
+      "x": 6,
+      "y": 0
+    },
+    {
+      "uid": "POST-03",
+      "x": 13,
+      "y": 0
+    },
+    {
+      "uid": "POST-04",
+      "x": 16,
+      "y": 2.0
+    },
+    {
+      "uid": "POST-05",
+      "x": 20,
+      "y": 2.0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "normal",
+      "pivot": [
+        3,
+        9
+      ],
+      "post": [
+        3,
+        0
+      ],
+      "period": 2.0,
+      "mode": "SWINGING",
+      "phase": 0.0,
+      "k": 1
+    },
+    {
+      "uid": "PEND-02",
+      "kind": "normal",
+      "pivot": [
+        6,
+        9
+      ],
+      "post": [
+        6,
+        0
+      ],
+      "period": 2.0,
+      "mode": "SWINGING",
+      "phase": 0.25,
+      "k": 1
+    },
+    {
+      "uid": "PEND-03",
+      "kind": "normal",
+      "pivot": [
+        16,
+        9
+      ],
+      "post": [
+        16,
+        2.0
+      ],
+      "period": 2.0,
+      "mode": "STOPPED",
+      "phase": 0.0,
+      "k": 1
+    },
+    {
+      "uid": "PEND-04",
+      "kind": "normal",
+      "pivot": [
+        20,
+        10
+      ],
+      "post": [
+        20,
+        2.0
+      ],
+      "period": 4.0,
+      "mode": "STOPPED",
+      "phase": 0.0,
+      "k": 1
+    },
+    {
+      "uid": "CP-01",
+      "kind": "chronal",
+      "pivot": [
+        13,
+        9
+      ],
+      "post": [
+        13,
+        0
+      ],
+      "period": 4.0,
+      "mode": "SWINGING",
+      "phase": 0.1,
+      "k": 1,
+      "field_uid": "FIELD-01"
+    }
+  ],
+  "fields": [
+    {
+      "uid": "FIELD-01",
+      "controller_uid": "CP-01",
+      "initial_state": "FUTURE"
+    }
+  ],
+  "state_objects": [
+    {
+      "uid": "ST-PAST",
+      "field_uid": "FIELD-01",
+      "active_state": "PAST",
+      "kind": "stairs",
+      "rects": [
+        [
+          14,
+          0.4,
+          1,
+          0.4
+        ],
+        [
+          15,
+          1.6,
+          2.5,
+          0.4
+        ]
+      ]
+    },
+    {
+      "uid": "ST-FUTURE",
+      "field_uid": "FIELD-01",
+      "active_state": "FUTURE",
+      "kind": "stairs",
+      "rects": [
+        [
+          18,
+          0.4,
+          1,
+          0.4
+        ],
+        [
+          19,
+          1.6,
+          2.5,
+          0.4
+        ]
+      ]
+    }
+  ],
+  "harmony_links": [
+    {
+      "uid": "HARM-GATE",
+      "pend_uids": [
+        "PEND-01",
+        "PEND-02"
+      ],
+      "required_pulses": 2,
+      "mode": "LATCH",
+      "target_mech_uid": "MECH-GATE",
+      "max_steps": 1
+    },
+    {
+      "uid": "HARM-DAWN",
+      "pend_uids": [
+        "PEND-01",
+        "PEND-02",
+        "PEND-03",
+        "PEND-04"
+      ],
+      "required_pulses": 4,
+      "mode": "STEP",
+      "target_mech_uid": "MECH-CLOCK",
+      "max_steps": 4
+    }
+  ],
+  "kickers": [],
+  "drive_drums": [],
+  "mechanisms": [
+    {
+      "uid": "MECH-GATE",
+      "type": "GATE",
+      "rect": [
+        10,
+        0,
+        1,
+        2.5
+      ],
+      "max_steps": 1,
+      "latched": false
+    },
+    {
+      "uid": "MECH-CLOCK",
+      "type": "CLOCK_HAND",
+      "max_steps": 4,
+      "latched": false
+    }
+  ],
+  "creatures": [],
+  "blossoms": [],
+  "optional_blossoms": []
+}

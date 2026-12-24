@@ -1,0 +1,283 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-04-03",
+  "chapter": "CH-04",
+  "region": "REG-GIANT",
+  "index": 27,
+  "title": "Three Heartbeats",
+  "tier": "Expert",
+  "type": "standard",
+  "teaching": "Three-pendulum Grand Harmony + Past ledge Time Lock",
+  "bounds": {
+    "width": 20,
+    "height": 10,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 1.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [
+      "MECH-GIANT"
+    ],
+    "description": "Align P1, P2 and P3 so their centre crossings match for 3 pulses; the Sleeping Giant's heart wakes and the exit Chronolamp on the upper ledge becomes ready."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "align",
+      "targets": [
+        "PEND-01",
+        "PEND-02"
+      ],
+      "note": "Go to P2's post x=6 (P1's post x=3 also works). Wait for P2's right-turn window; when the ghost Catch Preview shows SYNC against P1's lane, press Q / LB (inward catch). P2 is set to phase 0.25 and now crosses every 1.0 s in step with P1."
+    },
+    {
+      "step": 2,
+      "action": "time_lock",
+      "target": "CP-01",
+      "state": "PAST",
+      "note": "Walk to CP1's post x=8. Wait for the amber PAST badge (not during the 0.30 s seam), then press F / X to pin PAST. The Past stairs ST-PAST become solid."
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "target": "POST-04",
+      "note": "Climb the Past stairs x=9..10 to the upper ledge and walk to P3's post x=13, y=2.0."
+    },
+    {
+      "step": 4,
+      "action": "nudge",
+      "target": "PEND-03",
+      "dir": "RIGHT",
+      "note": "Press E / RB to wake P3 to the right (k=1, T=2 s). It begins its first half-swing."
+    },
+    {
+      "step": 5,
+      "action": "align",
+      "targets": [
+        "PEND-03",
+        "PEND-01",
+        "PEND-02"
+      ],
+      "note": "At P3's post, wait for P3's turnaround window to show a ghost Catch Preview with SYNC against the currently beating P1/P2 lanes (all three link pendulums are now beating after the wake). Press the inward nudge (Q / LB at the right turn, E / RB at the left turn) on SYNC. P3 is now aligned on the same 1.0 s beat grid."
+    },
+    {
+      "step": 6,
+      "action": "wait",
+      "until": "MECH-GIANT.latched",
+      "note": "All three pendulums cross centre together every 1.0 s; each matched crossing is one pulse. Wait for 3 pulses (about 3 s). HARM-GRAND latches and the Sleeping Giant's heart wakes."
+    },
+    {
+      "step": 7,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Walk to the Chronolamp at (17, 2.0) and touch it; EXIT is READY because MECH-GIANT is latched."
+    }
+  ],
+  "hints": {
+    "tier1": "Three swings must breathe as one. P1 and P2 are out of step, and P3 is asleep up the Past stairs.",
+    "tier2": "Catch P2 at a turn when its ghost beat lines up with P1. Then pin Past at the Chronal post, wake P3, and catch it when its preview lines up with the others.",
+    "tier3": "At P2's post, wait for the right turn and SYNC preview, then press Q / LB. At the Chronal post x=8, wait for PAST and press F / X. Climb to P3's post x=13, press E / RB to wake P3, then wait for a turn window with SYNC preview and press the inward nudge. Wait 3 pulses, then walk to the Chronolamp at (17, 2.0)."
+  },
+  "story_beat": "STB-027",
+  "music": "MUS-007",
+  "expected_time_s": 330,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Main floor x=0..19, y=0 (continuous).",
+    "P1 post POST-01 x=3, y=0 under pivot (3, 8), T=2.0 s, SWINGING k=1, initial phase 0.0.",
+    "P2 post POST-02 x=6, y=0 under pivot (6, 8), T=2.0 s, SWINGING k=1, initial phase 0.25 (out of step with P1 by 0.5 s).",
+    "Chronal CP1 post POST-03 x=8, y=0 under pivot (8, 8), T=4.0 s, SWINGING k=1, initial phase 0.10, field FIELD-01, initial state FUTURE.",
+    "Past-only stairs ST-PAST (two 1-tile steps x=9..10) up to the upper ledge x=10..19 at top y=2.0 (always solid).",
+    "P3 post POST-04 x=13, y=2.0 on the upper ledge under pivot (13, 9), T=2.0 s, STOPPED, k=1.",
+    "Harmony link HARM-GRAND on [PEND-01, PEND-02, PEND-03], required_pulses=3, LATCH, target MECH-GIANT (GIANT_HEART).",
+    "Exit Chronolamp EXIT-01 at (17, 2.0) on the upper ledge; Anchor ANC-01 at (1, 0)."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        1,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      17,
+      2.0
+    ],
+    "requires": [
+      "MECH-GIANT"
+    ],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 3,
+      "y": 0
+    },
+    {
+      "uid": "POST-02",
+      "x": 6,
+      "y": 0
+    },
+    {
+      "uid": "POST-03",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "uid": "POST-04",
+      "x": 13,
+      "y": 2.0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "normal",
+      "pivot": [
+        3,
+        8
+      ],
+      "post": [
+        3,
+        0
+      ],
+      "period": 2.0,
+      "mode": "SWINGING",
+      "phase": 0.0,
+      "k": 1
+    },
+    {
+      "uid": "PEND-02",
+      "kind": "normal",
+      "pivot": [
+        6,
+        8
+      ],
+      "post": [
+        6,
+        0
+      ],
+      "period": 2.0,
+      "mode": "SWINGING",
+      "phase": 0.25,
+      "k": 1
+    },
+    {
+      "uid": "PEND-03",
+      "kind": "normal",
+      "pivot": [
+        13,
+        9
+      ],
+      "post": [
+        13,
+        2.0
+      ],
+      "period": 2.0,
+      "mode": "STOPPED",
+      "phase": 0.0,
+      "k": 1
+    },
+    {
+      "uid": "CP-01",
+      "kind": "chronal",
+      "pivot": [
+        8,
+        8
+      ],
+      "post": [
+        8,
+        0
+      ],
+      "period": 4.0,
+      "mode": "SWINGING",
+      "phase": 0.1,
+      "k": 1,
+      "field_uid": "FIELD-01"
+    }
+  ],
+  "fields": [
+    {
+      "uid": "FIELD-01",
+      "controller_uid": "CP-01",
+      "initial_state": "FUTURE"
+    }
+  ],
+  "state_objects": [
+    {
+      "uid": "ST-PAST",
+      "field_uid": "FIELD-01",
+      "active_state": "PAST",
+      "kind": "stairs",
+      "rects": [
+        [
+          9,
+          0.6,
+          1,
+          0.4
+        ],
+        [
+          10,
+          1.6,
+          1,
+          0.4
+        ]
+      ]
+    },
+    {
+      "uid": "LEDGE-TOP",
+      "field_uid": "FIELD-01",
+      "active_state": "BOTH",
+      "kind": "platform",
+      "rects": [
+        [
+          10,
+          1.6,
+          9.5,
+          0.4
+        ]
+      ]
+    }
+  ],
+  "harmony_links": [
+    {
+      "uid": "HARM-GRAND",
+      "pend_uids": [
+        "PEND-01",
+        "PEND-02",
+        "PEND-03"
+      ],
+      "required_pulses": 3,
+      "mode": "LATCH",
+      "target_mech_uid": "MECH-GIANT",
+      "max_steps": 3
+    }
+  ],
+  "kickers": [],
+  "drive_drums": [],
+  "mechanisms": [
+    {
+      "uid": "MECH-GIANT",
+      "type": "GIANT_HEART",
+      "max_steps": 3,
+      "latched": false
+    }
+  ],
+  "creatures": [],
+  "blossoms": [],
+  "optional_blossoms": []
+}

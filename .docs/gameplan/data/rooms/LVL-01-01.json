@@ -1,0 +1,152 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-01-01",
+  "chapter": "CH-01",
+  "region": "REG-CLOCKTOWER",
+  "index": 1,
+  "title": "A Small Push",
+  "tier": "Tutorial",
+  "type": "tutorial",
+  "teaching": "Move, Jump, Nudge Right, bell latch",
+  "bounds": {
+    "width": 16,
+    "height": 9,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 2.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [
+      "MECH-GATE"
+    ],
+    "description": "Ring the right-side bell to open the gate, then reach the Chronolamp at the far right."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "move",
+      "target": "POST-01",
+      "note": "Walk right from the entrance to the glowing Tempo Post at x=8."
+    },
+    {
+      "step": 2,
+      "action": "nudge",
+      "target": "PEND-01",
+      "dir": "RIGHT",
+      "note": "Press E / RB to wake PEND-01 to the right at k=1."
+    },
+    {
+      "step": 3,
+      "action": "wait",
+      "until": "MECH-GATE.latched",
+      "note": "Wait 0.75 s (0.25 x T=3 s) for the right-extreme bell KICK-01 to latch MECH-GATE open."
+    },
+    {
+      "step": 4,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Walk right through the open gate and touch the Chronolamp at (14.5, 0)."
+    }
+  ],
+  "hints": {
+    "tier1": "The gate is waiting for the bell. Wake the pendulum at the brass post.",
+    "tier2": "Stand on the Tempo Post under the pendulum and push the swing to the right.",
+    "tier3": "Press E / RB at the post, wait for the bell at the pendulum's right edge, then walk right to the Chronolamp."
+  },
+  "story_beat": "STB-001",
+  "music": "MUS-002",
+  "expected_time_s": 60,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Floor y=0 across x=0..15 (one continuous wooden/brass walkway).",
+    "Static step at x=7..8, y=0..1 (optional jump practice, not blocking).",
+    "Tempo Post POST-01 at x=8, y=0 under pendulum pivot (8, 7).",
+    "Gate MECH-GATE occupies x=11..12, y=0..2.5 (closed until latched).",
+    "Exit Chronolamp EXIT-01 at (14.5, 0); entrance Anchor ANC-01 at (2, 0)."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        2,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      14.5,
+      0
+    ],
+    "requires": [
+      "MECH-GATE"
+    ],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 8,
+      "y": 0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "normal",
+      "pivot": [
+        8,
+        7
+      ],
+      "post": [
+        8,
+        0
+      ],
+      "period": 3.0,
+      "mode": "STOPPED",
+      "phase": 0.0,
+      "k": 1
+    }
+  ],
+  "fields": [],
+  "state_objects": [],
+  "harmony_links": [],
+  "kickers": [
+    {
+      "uid": "KICK-01",
+      "source_uid": "PEND-01",
+      "side": "RIGHT",
+      "reach_required": 0.5,
+      "effect": "LATCH",
+      "target_mech_uid": "MECH-GATE",
+      "pulse_dir": "RIGHT"
+    }
+  ],
+  "drive_drums": [],
+  "mechanisms": [
+    {
+      "uid": "MECH-GATE",
+      "type": "GATE",
+      "rect": [
+        11,
+        0,
+        2,
+        2.5
+      ],
+      "max_steps": 1,
+      "latched": false
+    }
+  ],
+  "creatures": [],
+  "blossoms": [],
+  "optional_blossoms": []
+}

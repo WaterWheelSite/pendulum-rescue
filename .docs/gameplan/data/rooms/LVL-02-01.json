@@ -1,0 +1,148 @@
+{
+  "schema": "pendulum-room/1",
+  "id": "LVL-02-01",
+  "chapter": "CH-02",
+  "region": "REG-FOREST",
+  "index": 9,
+  "title": "The Sleeping Sap",
+  "tier": "Medium",
+  "type": "standard",
+  "teaching": "Chronal pendulum, Past/Future field, 0.30 s seam, Time Lock",
+  "bounds": {
+    "width": 16,
+    "height": 9,
+    "x_min": 0,
+    "y_min": 0
+  },
+  "spawn": {
+    "x": 2.0,
+    "y": 0.0,
+    "facing": "right"
+  },
+  "goal": {
+    "required": [],
+    "description": "Wait until the Chronal field shows PAST, pin PAST at the Chronal Tempo Post, cross the Past bridge and reach the Chronolamp."
+  },
+  "solution": [
+    {
+      "step": 1,
+      "action": "move",
+      "target": "POST-01",
+      "note": "Stand at the Chronal Tempo Post at x=4 while the field shows aqua FUTURE."
+    },
+    {
+      "step": 2,
+      "action": "wait_state",
+      "field": "FIELD-01",
+      "state": "PAST",
+      "note": "The bob starts at the right extreme (phase 0.25, T=3 s). It crosses centre moving left at 0.75 s; the 0.30 s seam ends at 1.05 s and the badge turns amber PAST (guide band to 2.25 s; seam to FUTURE ends 2.55 s)."
+    },
+    {
+      "step": 3,
+      "action": "time_lock",
+      "target": "PEND-01",
+      "state": "PAST",
+      "note": "Press F / X while the badge reads PAST and the seam is closed. The bob freezes, the lock badge appears and ST-BRIDGE becomes solid."
+    },
+    {
+      "step": 4,
+      "action": "move_to",
+      "target": "EXIT-01",
+      "note": "Walk right across ST-BRIDGE (x=6..11) to the Chronolamp at (14.5, 0)."
+    }
+  ],
+  "hints": {
+    "tier1": "The bridge only exists in the Past. Find a way to hold the Past still.",
+    "tier2": "Wait at the Chronal post for the amber PAST badge, then press Time Lock.",
+    "tier3": "At the post, wait until the badge reads PAST, press F / X to pin it, then walk right across the solid bridge to the Chronolamp."
+  },
+  "story_beat": "STB-009",
+  "music": "MUS-003",
+  "expected_time_s": 100,
+  "accessibility_variant": "standard",
+  "layout": [
+    "Left floor y=0 across x=0..5; 6-tile gap x=6..11 (max jump about 4.4 tiles, cannot cross without the bridge); right floor y=0 across x=12..15.",
+    "Tempo Post POST-01 at x=4, y=0 under Chronal pivot (4, 7).",
+    "Field FIELD-01 is controlled by PEND-01. Initial bob phase 0.25 (right extreme, dx=+1) -> initial state FUTURE.",
+    "State object ST-BRIDGE active only in PAST, spanning x=6..11 at y=0..0.4. It is a 35% dashed ghost in FUTURE, solid amber-badged in PAST.",
+    "Exit Chronolamp EXIT-01 at (14.5, 0); entrance Anchor ANC-01 at (2, 0)."
+  ],
+  "anchors": [
+    {
+      "uid": "ANC-01",
+      "pos": [
+        2,
+        0
+      ]
+    }
+  ],
+  "exit": {
+    "uid": "EXIT-01",
+    "pos": [
+      14.5,
+      0
+    ],
+    "requires": [],
+    "trigger": [
+      1.5,
+      1.5
+    ]
+  },
+  "rifts": [],
+  "posts": [
+    {
+      "uid": "POST-01",
+      "x": 4,
+      "y": 0
+    }
+  ],
+  "pendulums": [
+    {
+      "uid": "PEND-01",
+      "kind": "chronal",
+      "pivot": [
+        4,
+        7
+      ],
+      "post": [
+        4,
+        0
+      ],
+      "period": 3.0,
+      "mode": "SWINGING",
+      "phase": 0.25,
+      "k": 1,
+      "field_uid": "FIELD-01"
+    }
+  ],
+  "fields": [
+    {
+      "uid": "FIELD-01",
+      "controller_uid": "PEND-01",
+      "initial_state": "FUTURE"
+    }
+  ],
+  "state_objects": [
+    {
+      "uid": "ST-BRIDGE",
+      "field_uid": "FIELD-01",
+      "active_state": "PAST",
+      "kind": "bridge",
+      "rects": [
+        [
+          6,
+          0,
+          6,
+          0.4
+        ]
+      ]
+    }
+  ],
+  "harmony_links": [],
+  "kickers": [],
+  "drive_drums": [],
+  "mechanisms": [],
+  "creatures": [],
+  "blossoms": [],
+  "optional_blossoms": []
+}
