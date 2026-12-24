@@ -85,7 +85,7 @@ pol_ids = ids_from_table("registers/policy-register.md", "POL-")
 eth_ids = ids_from_table("ethics-audit.md", "ETH-")
 dm_ids = ids_from_table("reward-map.md", "DM-")
 tc_rows = ids_from_table("test-notes.md", "TC-")
-for name, ids_, exp in [("REQ", req_ids, 34), ("ASM", asm_ids, 25), ("DEC", dec_ids, 18), ("OQ", oq_ids, 14),
+for name, ids_, exp in [("REQ", req_ids, 34), ("ASM", asm_ids, 25), ("DEC", dec_ids, 19), ("OQ", oq_ids, 14),
                         ("RSK", rsk_ids, 18), ("POL", pol_ids, 11), ("ETH", eth_ids, 56), ("DM", dm_ids, 22)]:
     if len(ids_) != exp or len(set(ids_)) != exp:
         err(f"{name}: expected {exp} unique rows, got {len(ids_)} rows / {len(set(ids_))} unique")

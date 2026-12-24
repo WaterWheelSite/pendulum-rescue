@@ -2,7 +2,7 @@
 
 Owner: SKILL registers. Every entity ID used in the package is listed here with its owning file and status. ID formats are owned by the module that defines each entity. No undecided placeholder entity ID is used; `TEMP-ASSET-*` prototype stand-ins are intentionally excluded from the final registry and mapped in `test-notes.md` §5.
 
-**Total registered entity IDs: 1032.** Status values: `Specified`, `Open`, `Recorded`, `Active`, `PASS (design) - RC re-audit pending`, `Specified - execution HOLD`, `Specified - prompt written; production HOLD`, `Specified - production/runtime HOLD`, `Specified - runtime replay HOLD`, `Checked 2026-12-24`, `ASM starting value`, `Source-only`. No entity is marked `Tested` because no build/test execution exists yet.
+**Total registered entity IDs: 1033.** Status values: `Specified`, `Open`, `Recorded`, `Active`, `PASS (design) - RC re-audit pending`, `Specified - execution HOLD`, `Specified - prompt written; production HOLD`, `Specified - production/runtime HOLD`, `Specified - runtime replay HOLD`, `Checked 2026-12-24`, `ASM starting value`, `Source-only`. No entity is marked `Tested` because no build/test execution exists yet.
 
 ## Summary by prefix
 
@@ -16,7 +16,7 @@ Owner: SKILL registers. Every entity ID used in the package is listed here with 
 | `CH-*` | 4 | Chapter (4) | levels.md; narrative.md | Specified |
 | `CRT-*` | 6 | Rescue creature (6) | levels.md; mechanics.md | Specified |
 | `CTRL-*` | 14 | Control (14) | mechanics.md | Specified |
-| `DEC-*` | 18 | Decision (18) | registers/decision-log.md | Recorded |
+| `DEC-*` | 19 | Decision (19) | registers/decision-log.md | Recorded |
 | `DM-*` | 22 | Reward moment (22) | reward-map.md | Specified |
 | `ENG-*` | 7 | Reuse/component candidate (7) | reuse-register.csv | Decision: CONFIGURE; Decision: REUSE |
 | `EQ-*` | 21 | Ethics question (21) | references/ethics.md; ethics-audit.md | Covered by PASS rows |
@@ -47,7 +47,7 @@ Owner: SKILL registers. Every entity ID used in the package is listed here with 
 | `UNL-*` | 11 | Unlock (11) | economy.md | Specified |
 | `VAL-*` | 7 | Simulation validation scenario (7) | simulation.md | Specified - execution HOLD |
 | `VIG-*` | 5 | Memory vignette (5) | narrative.md; economy.md | Specified |
-| **Total** | **1032** | — | — | — |
+| **Total** | **1033** | — | — | — |
 
 ## Full ID table
 
@@ -130,6 +130,7 @@ Owner: SKILL registers. Every entity ID used in the package is listed here with 
 | `DEC-016` | Decision | registers/decision-log.md | Recorded |  |
 | `DEC-017` | Decision | registers/decision-log.md | Recorded |  |
 | `DEC-018` | Decision | registers/decision-log.md | Recorded |  |
+| `DEC-019` | Decision | registers/decision-log.md | Recorded |  |
 | `OQ-001` | Open question | registers/open-questions.md | Open |  |
 | `OQ-002` | Open question | registers/open-questions.md | Open |  |
 | `OQ-003` | Open question | registers/open-questions.md | Open |  |

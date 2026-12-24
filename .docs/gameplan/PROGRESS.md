@@ -1,7 +1,7 @@
 # Progress — Pendulum Rescue: The Clock That Forgot Time
 
 - **Output root (absolute):** `C:\Work\Game-dev\pendulum-rescue\.docs\gameplan\`
-- **Repository:** `https://github.com/WaterWheelSite/pendulum-rescue` (private) · branch `main` · local repo root `C:\Work\Game-dev\pendulum-rescue`
+- **Repository:** `https://github.com/WaterWheelSite/pendulum-rescue` (public — made public at user request 2026-12-24, `DEC-019`) · branch `main` · local repo root `C:\Work\Game-dev\pendulum-rescue`
 - **Date:** 2026-12-24
 - **Preset:** **Standard** (`ASM-001`; `DEC-001`) — default because the user requested a complete design and implementing plan without naming a preset.
 - **Mode:** **one-go** — Checkpoints 1–3 completed in the same run without waiting for `"continue"`, as explicitly authorized by the user (no approvals, complete design + implementing plan in one go). See `DEC-001`, `DEC-016`.
@@ -22,14 +22,14 @@
 | Checkpoint | Status | Summary |
 |---|---|---|
 | 1 — Profile | Completed internally, no stop | Standard preset; 19 active / 4 N/A / 0 blocked modules; 25 assumptions; decisions/OQs/risks initialized; Windows PC/Steam premium defaults flagged ASM. |
-| 2 — Design | Completed internally, no stop | Full Standard package: 32 rooms + 8 full samples/JSON; 32 story beats; 18 screens; 22 reward rows; 56 ethics rows; 97 tests; 155 base visual assets → 303 outputs; 171 animations; 68 SFX bases → 145 variants; 13 music cues → 35 stems; 525 prompts; 170 traceability links; 1032 registered IDs. |
+| 2 — Design | Completed internally, no stop | Full Standard package: 32 rooms + 8 full samples/JSON; 32 story beats; 18 screens; 22 reward rows; 56 ethics rows; 97 tests; 155 base visual assets → 303 outputs; 171 animations; 68 SFX bases → 145 variants; 13 music cues → 35 stems; 525 prompts; 170 traceability links; 1033 registered IDs. |
 | 3 — Prototype result and handoff | Completed with honest HOLD | Gate 4 `HOLD` (no test evidence); Gate 6 `HOLD` (no build/legal evidence); handoff summary, next actions and repo push recorded below. |
 
 ## Design batch checklist
 
 | Batch | Files | Status |
 |---|---|---|
-| Gate 0 — Setup | Repo created `WaterWheelSite/pendulum-rescue` (private); local nested package in `pendulum-rescue/.docs/gameplan/` (avoids overwriting outer Laser Escape package, `DEC-002`). | Done |
+| Gate 0 — Setup | Repo created `WaterWheelSite/pendulum-rescue` (initially private; made public 2026-12-24 at user request, `DEC-019`); local nested package in `pendulum-rescue/.docs/gameplan/` (avoids overwriting outer Laser Escape package, `DEC-002`). | Done |
 | A — Core play and content | `profile.md`, `module-activation.md`, `registers/*` (initial), `mechanics.md`, `simulation.md`, `reward-map.md`, `levels.md` + `data/rooms/*.json`, `narrative.md`, `economy.md` | Written |
 | B — Presentation | `screens-and-ui.md`, `art-assets.md`, `data/asset-register.csv`, `animation-audio.md`, `asset-engine.md` | Written |
 | C — Engagement and operations | Monetization, retention and analytics/privacy are `NOT APPLICABLE` (premium offline single-player, no ads/IAP/daily loop/data collection); no files created; `economy.md` covers progression only. | N/A / progression covered |
@@ -42,7 +42,7 @@
 |---|---|---|
 | Requirements | **34** (`REQ-001..REQ-034`) | P0/P1/P2; all linked in traceability and referenced by tests. |
 | Assumptions | **25** (`ASM-001..ASM-025`) | All Open; starting values labelled `ASM`, none confirmed by user yet. |
-| Decisions | **18** (`DEC-001..DEC-018`) | Recorded 2026-12-24. |
+| Decisions | **19** (`DEC-001..DEC-019`) | Recorded 2026-12-24; `DEC-019` records the repository visibility change to public. |
 | Open questions | **14** (`OQ-001..OQ-014`) | Owners assigned; none blocks design completion. |
 | Risks | **18** active (`RSK-001..RSK-018`) | Owners, early warnings and mitigations recorded. |
 | Policy rows | **11** (`POL-001..POL-011`) | URLs reachability-checked 2026-12-24; re-verify at store-page submission/launch. |
@@ -71,7 +71,9 @@
 | ID registry generator | `python tools/build_id_registry.py` | Generated `registers/id-registry.md`: 1032 IDs. |
 | Package scan | `validate_package.py` | Checks required files, register counts, screens, levels/JSON, story lines, animations/audio coverage, asset prompt rows, traceability, manifest, forbidden placeholder text and unresolved IDs. |
 
-**Final validator output line:** `VALIDATION PASS` — deliverables all present; 34 requirements; 97 tests; 32 rooms; 8 JSON samples; 32 story beats; 525 prompt rows; 157 asset register rows; 171 ANMs; 145 SFX outputs; 35 music stems; 170 traceability links; 1032 registered IDs; zero unresolved IDs.
+**Final validator output line:** `VALIDATION PASS` — deliverables all present; 34 requirements; 97 tests; 32 rooms; 8 JSON samples; 32 story beats; 525 prompt rows; 157 asset register rows; 171 ANMs; 145 SFX outputs; 35 music stems; 170 traceability links; 1033 registered IDs; zero unresolved IDs.
+
+**Repository visibility:** `WaterWheelSite/pendulum-rescue` is **public** (`private=false`, `visibility=public`, anonymous API/web HTTP 200 verified 2026-12-24, `DEC-019`).
 
 ## Next actions
 
@@ -85,4 +87,4 @@
 | 6 | Generate/commission assets in `asset-engine.md` batch order; replace all `TEMP-ASSET-*`; verify 2.5D look, loudness/loops, no IP/text-in-art issues. | Art director / audio lead | M3 content freeze |
 | 7 | Execute full test suite, hardware/soak/Deck performance, accessibility passes (sound-off, reduced motion, colourblind, 150%, screen reader), RC ethics re-audit, legal/privacy/trademark/rating sign-off, store assets/copy and release checklist. | QA lead / producer / legal | M4–M6 gates |
 
-**Handoff state:** Design package complete at design level and pushed to the private repository. No Unity project, build, automated runtime test, hardware measurement, playtest, accessibility audit execution or legal sign-off exists. Prototype (Gate 4) and release (Gate 6) remain `HOLD` until real evidence is produced.
+**Handoff state:** Design package complete at design level and pushed to the public repository (visibility changed at user request, `DEC-019`). No Unity project, build, automated runtime test, hardware measurement, playtest, accessibility audit execution or legal sign-off exists. Prototype (Gate 4) and release (Gate 6) remain `HOLD` until real evidence is produced.

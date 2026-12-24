@@ -78,7 +78,7 @@ Total estimate ≈ 43 weeks (~10 months) + 4-week contingency ≈ 11 months, wit
 - **Document change control:** this package is versioned 1.0.0; any rule, number, ID or scope change updates its owning file, registers (assumption/decision/OQ/risk/traceability/tests), then rebuilds `GAME-DESIGN.md` and runs `tools/validate_package.py`. ID changes require a global search and validator pass.
 - **Build-start gate:** design baseline reviewed; all P0/P1 design gaps closed (none open by construction; runtime verification tracked as OQ-005); prototype acceptance criteria and 5-player Gate 4 protocol agreed; `ASM-001..025` acknowledged or revised. Any post-sign-off scope change goes to the Decision Log and triggers re-review of affected requirements/tests/assets.
 - **Risk register summary:** 18 active risks in `registers/risk-register.md` (`RSK-001..018`): fun/legibility, timing fairness, time-state crush/soft-lock, determinism, scope, asset volume, 2.5D consistency, pacing, hints, save corruption, sound-off dependence, accessibility, Past/Future confusion, finale spike, policy/IP, performance, audio repetition, documentation drift. Each has owner, early warning and mitigation; re-score at every milestone.
-- **Open questions / decisions:** `OQ-001..014` and `DEC-001..018` are maintained in their registers; none blocks completion of the design package. Platform/model/audience/team/title are the highest-priority confirmations at M0/M1.
+- **Open questions / decisions:** `OQ-001..014` and `DEC-001..019` are maintained in their registers; none blocks completion of the design package. Platform/model/audience/team/title are the highest-priority confirmations at M0/M1.
 
 ### Budget and cost assumptions (`ASM`; verify with vendors and actual team — `OQ-003`)
 

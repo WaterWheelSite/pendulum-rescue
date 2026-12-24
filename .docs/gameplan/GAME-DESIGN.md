@@ -6,7 +6,7 @@
 |---|---|
 | Game title | **Pendulum Rescue: The Clock That Forgot Time** |
 | Slug | `pendulum-rescue` |
-| Repository | `https://github.com/WaterWheelSite/pendulum-rescue` (private, branch `main`) |
+| Repository | `https://github.com/WaterWheelSite/pendulum-rescue` (public, branch `main`; visibility changed from private at user request, `DEC-019`) |
 | Output root | `C:\Work\Game-dev\pendulum-rescue\.docs\gameplan\` |
 | Preset | **Standard** (`ASM-001`; `DEC-001`) |
 | Package version | 1.0.0 (Gate 1 + Gate 2 + Gate 3 + Gate 5 complete at design level; Gate 4 and Gate 6 honestly `HOLD`) |
@@ -17,7 +17,7 @@
 | Owning files | Each section file owns its rules and numbers; this document is the complete master snapshot rebuilt at handoff. If this snapshot and an owning file disagree, the owning file wins and the snapshot must be rebuilt. |
 | Status line | **Design complete. Prototype result: `HOLD — awaiting prototype test results`. Release readiness: `HOLD — verification pending`.** |
 
-**Build state:** No Unity project, build, automated test execution, hardware/performance run, moderated playtest or legal/trademark sign-off exists in this session. Gates 1, 2, 3 and 5 pass at design level; Gates 4 and 6 are recorded with honest `HOLD` evidence status. The package is delivered under `pendulum-rescue/.docs/gameplan/` and published to the new private repository `WaterWheelSite/pendulum-rescue`; the outer workspace root (which holds the Laser Escape package and unrelated folders) is untouched.
+**Build state:** No Unity project, build, automated test execution, hardware/performance run, moderated playtest or legal/trademark sign-off exists in this session. Gates 1, 2, 3 and 5 pass at design level; Gates 4 and 6 are recorded with honest `HOLD` evidence status. The package is delivered under `pendulum-rescue/.docs/gameplan/` and published to the public repository `WaterWheelSite/pendulum-rescue`; the outer workspace root (which holds the Laser Escape package and unrelated folders) is untouched.
 
 ---
 
@@ -225,9 +225,9 @@
 
 `ASM-001` Standard preset; `ASM-002` Windows PC/Steam, kb+mouse+gamepad, Deck target; `ASM-003` premium $14.99, no ads/IAP; `ASM-004` audience 10+/E10+/PEGI 7; `ASM-005` team 4–6, 10–12 months; `ASM-006` session 15–25 min, total 2.5–3.5 h; `ASM-007` English only; `ASM-008` 3D-rendered sprites on 2D plane/URP 2D; `ASM-009` periods 2/3/4 s, reach 1/2/3 tiles; `ASM-010` turn window ±0.10 phase, cooldown 0.25 s, reverse formula; `ASM-011` W=0.20 s, pulses 1–3; `ASM-012` seam 0.30 s, post 1.25 tiles; `ASM-013` walk 5.5, jump 2.6, coyote 0.10, buffer 0.12; `ASM-014` rewind/restart <1 s, hint after 3 rewinds; `ASM-015` 4×8 rooms, 12 Blossoms; `ASM-016` asset counts (actual 155 base/303 outputs etc.); `ASM-017` Unity 6000.3 LTS baseline; `ASM-018` performance budgets; `ASM-019` WCAG 2.2 AA-equivalent target; `ASM-020` −16 LUFS/<−1 dBTP; `ASM-021` Gate 4 thresholds; `ASM-022` ScriptableObjects+JSON+solver pipeline; `ASM-023` 0.75× speed; `ASM-024` org pipeline trial; `ASM-025` Deck Verified target.
 
-### Decisions (`DEC-001..018`)
+### Decisions (`DEC-001..019`)
 
-`DEC-001` Standard + one-go; `DEC-002` nested repo/package to avoid overwriting Laser Escape; `DEC-003` private `WaterWheelSite/pendulum-rescue`; `DEC-004` Windows PC/Steam/premium/English defaults flagged ASM; `DEC-005` deterministic analytic pendulum model (no Rigidbody outcomes); `DEC-006` nudge/pump/brake/reverse/inward-catch/cooldown semantics; `DEC-007` Chronal side polarity/0.30 s seam/Time Lock/safe push-out; `DEC-008` no fail/lives/score/stars/timers; soft rewind; `DEC-009` free unlimited tiered hints + 3-rewind non-modal chip; `DEC-010` 32 rooms/12 Blossoms/8 samples/1 ending; `DEC-011` 2.5D 3D-rendered sprites on 2D plane, 7 region looks; `DEC-012` cast/warm ending/Morrow Keeper of the Pause/no villain destroyed; `DEC-013` English keyed launch, Fraunces + Atkinson OFL; `DEC-014` progression-only economy active; monetization/retention/analytics N/A; `DEC-015` structured Python specs + validator; `DEC-016` gates honest HOLD without runtime evidence; `DEC-017` private repo/main/package-only commits; `DEC-018` live-checked policy URLs/conservative values.
+`DEC-001` Standard + one-go; `DEC-002` nested repo/package to avoid overwriting Laser Escape; `DEC-003` `WaterWheelSite/pendulum-rescue` (created private; public per `DEC-019`); `DEC-004` Windows PC/Steam/premium/English defaults flagged ASM; `DEC-005` deterministic analytic pendulum model (no Rigidbody outcomes); `DEC-006` nudge/pump/brake/reverse/inward-catch/cooldown semantics; `DEC-007` Chronal side polarity/0.30 s seam/Time Lock/safe push-out; `DEC-008` no fail/lives/score/stars/timers; soft rewind; `DEC-009` free unlimited tiered hints + 3-rewind non-modal chip; `DEC-010` 32 rooms/12 Blossoms/8 samples/1 ending; `DEC-011` 2.5D 3D-rendered sprites on 2D plane, 7 region looks; `DEC-012` cast/warm ending/Morrow Keeper of the Pause/no villain destroyed; `DEC-013` English keyed launch, Fraunces + Atkinson OFL; `DEC-014` progression-only economy active; monetization/retention/analytics N/A; `DEC-015` structured Python specs + validator; `DEC-016` gates honest HOLD without runtime evidence; `DEC-017` main branch/package-only commits (initial private visibility superseded by `DEC-019`); `DEC-018` live-checked policy URLs/conservative values; `DEC-019` repository made public at user request.
 
 ### Open questions (`OQ-001..014`, all Open)
 
@@ -246,7 +246,7 @@
 ## 20. Traceability summary (owner: `registers/traceability.csv`, `registers/id-registry.md`)
 
 - **170 traceability rows** link requirement → design section → system (`SYS-*`) → component (`GAME-*`/`ENG-*`/`ORG-*`) → asset/data → test; **34/34 requirements covered**, every requirement referenced by ≥1 test case; core entity rows cover 12 mechanics, 18 screens, 32 story beats, 8 sample levels, 7 restorations, 12 Blossoms, 5 vignettes, 6 creatures, 22 rewards and 14 controls.
-- **ID registry:** 1,032 entity IDs with owning file and status (no `Tested` status yet); global ID scan across all docs finds **0 unresolved IDs** (asset variant/SFX/MUS suffix normalization verified against specs).
+- **ID registry:** 1,033 entity IDs with owning file and status (no `Tested` status yet); global ID scan across all docs finds **0 unresolved IDs** (asset variant/SFX/MUS suffix normalization verified against specs).
 - **Key traceability examples:** `REQ-003` → `mechanics.md §3.2` → `SYS-003` → `GAME-PEND-01` → `data/rooms/LVL-01-01.json` → `TC-CORE-002`; `REQ-013` → `levels.md §1–4` → `SYS-002` → `GAME-CONTENT-01` → `data/rooms/LVL-01-01.json` → `TC-CONT-001`; `REQ-030` → `asset-engine.md §1` → `SYS-016` → `GAME-TOOLS-01` → `asset-engine.md` → `TC-ASSET-001`; `REQ-026` → `technical-plan.md §4` → `SYS-007` → `GAME-SAVE-01` → `data/rooms/LVL-02-01.json` → `TC-SAVE-001`.
 
 ---
@@ -296,13 +296,13 @@ Intentionally absent (N/A): `ai-procedural.md`, `monetization.md`, `retention.md
 | Gates completed in ≤3 checkpoints (one-go) with honest HOLDs | PASS | Gates 1/2/3/5 PASS design; Gate 4 HOLD (`OQ-004`); Gate 6 HOLD (`OQ-005`); checkpoints 1–3 recorded in `PROGRESS.md`. |
 | Every Deliverable Manifest item is Written or N/A — reason | PASS | `deliverable-manifest.md` DEL-001..031; validator checks statuses. |
 | Every linked skill file exists; every active module has its file; no rule/number duplicated | PASS | 19 active modules mapped; rules owned by one file; other files reference; validator checks required files. |
-| All registers current; traceability meets Standard; Ethics Audit has no open FIX | PASS (design) | 34 REQ, 25 ASM, 18 DEC, 14 OQ, 18 RSK, 11 POL, 56 ETH; 170 traceability links; 0 FIX; RC re-audit HOLD. |
+| All registers current; traceability meets Standard; Ethics Audit has no open FIX | PASS (design) | 34 REQ, 25 ASM, 19 DEC, 14 OQ, 18 RSK, 11 POL, 56 ETH; 170 traceability links; 0 FIX; RC re-audit HOLD. |
 | `GAME-DESIGN.md` complete master; `asset-engine.md` zero missing prompts | PASS | This document; 525 generated prompts + 143 source-only rows; Missing 0; prompt failures 0. |
 | No unresolved placeholder markers or raw IDs | PASS | Validator: 0 unresolved IDs; no unfinished marker text; TEMP-ASSET tracked as prototype-only mapping. |
 | Prototype Gate 4 pass evidence | **HOLD** | No prototype build/playtest yet; protocol/thresholds ready (`test-notes.md` §5, `TC-PT-001`). |
 | Runtime tests, performance/soak, Deck, accessibility execution | **HOLD** | No Unity project/build; 97 tests specified; budgets/actions/AX rules specified; `OQ-005`, `OQ-008`, `OQ-011`. |
 | Legal/privacy/trademark/rating sign-off | **HOLD** | Policy rows checked; privacy/licence/rating prep complete; trademark search, privacy URL, legal sign-off pending (`OQ-006`, `OQ-007`). |
-| Repo created and package pushed | PASS | `https://github.com/WaterWheelSite/pendulum-rescue` (private); commit/push performed at handoff (see `PROGRESS.md` / git log). |
+| Repo created and package pushed | PASS | `https://github.com/WaterWheelSite/pendulum-rescue` (public; made public at user request, `DEC-019`); commit/push performed at handoff (see `PROGRESS.md` / git log). |
 
 **Self-check conclusion:** Design and implementation-plan package is complete and consistent under Standard preset. Prototype and release gates are **not** claimed; they remain `HOLD` until real build, test, playtest, hardware, accessibility and legal evidence exists. The master document, registers, prompts and validator are ready for the M0 review and M1 Unity bootstrap.
 
